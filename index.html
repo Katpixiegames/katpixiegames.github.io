@@ -1,0 +1,104 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kat & Pixie Games</title>
+<style>
+body {
+ background: #16102b;
+ color: white;
+ font-family: Arial, sans-serif;
+ text-align: center;
+ margin: 15px;
+}
+h1 { color: #ff83d5; }
+button {
+ background: #ffd54f;
+ color: #211536;
+ border: none;
+ border-radius: 15px;
+ padding: 15px 25px;
+ font-size: 20px;
+ font-weight: bold;
+}
+#arena {
+ position: relative;
+ height: 320px;
+ max-width: 500px;
+ margin: 20px auto;
+ background: #30234d;
+ border: 2px solid #ff83d5;
+ border-radius: 20px;
+ overflow: hidden;
+}
+#star {
+ position: absolute;
+ width: 60px;
+ height: 60px;
+ padding: 0;
+ font-size: 35px;
+ background: transparent;
+ display: none;
+}
+</style>
+</head>
+<body>
+<h1>Kat & Pixie Games</h1>
+<p>Free Games. Endless Fun!</p>
+<h2>Catch the Star</h2>
+<p>Catch as many stars as you can in 30 seconds!</p>
+<p>Score: <span id="score">0</span> |
+Time: <span id="time">30</span></p>
+<button onclick="start()">Play Game</button>
+<div id="arena">
+<button id="star" onclick="hit()" aria-label="Catch star">⭐</button>
+</div>
+<h2 id="message">Ready to play?</h2>
+<p>More free games coming soon!</p>
+<footer>Kat & Pixie Games © 2026</footer>
+<script>
+let score = 0;
+let time = 30;
+let timer;
+let playing = false;
+const star = document.getElementById('star');
+const arena = document.getElementById('arena');
+function move() {
+ star.style.left = Math.random() *
+ (arena.clientWidth - 60) + 'px';
+ star.style.top = Math.random() *
+ (arena.clientHeight - 60) + 'px';
+}
+function hit() {
+ if (!playing) return;
+ score++;
+ document.getElementById('score').textContent = score;
+ move();
+}
+function start() {
+ clearInterval(timer);
+ score = 0;
+ time = 30;
+ playing = true;
+ document.getElementById('score').textContent = score;
+ document.getElementById('time').textContent = time;
+ document.getElementById('message').textContent = 'Go!';
+ star.style.display = 'block';
+ move();
+ timer = setInterval(function() {
+ time--;
+ document.getElementById('time').textContent = time;
+ if (time <= 0) {
+ clearInterval(timer);
+ playing = false;
+ star.style.display = 'none';
+ document.getElementById('message').textContent =
+ 'Game Over! Your score: ' + score;
+ }
+ }, 1000);
+}
+</script>
+</body>
+</html>
